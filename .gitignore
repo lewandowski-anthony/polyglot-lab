@@ -23,6 +23,7 @@ Desktop.ini
 *.jar
 *.war
 *.ear
+.mvn/
 
 target/
 build/

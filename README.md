@@ -6,6 +6,26 @@ Polyglot Lab is an educational playground dedicated to learning, experimenting w
 
 The goal is to build the same applications using different languages, understand their ecosystems, explore their design philosophies, and discover their strengths and trade-offs.
 
+## Why Polyglot Lab?
+
+Learning a programming language is not just about understanding its syntax or memorizing its standard library. It is about understanding how to solve problems, structure applications, and make engineering decisions using that language.
+
+As developers, we often become comfortable with a particular language and its ecosystem. While this expertise is valuable, exploring other languages helps us challenge our habits, question familiar patterns, and discover alternative ways of thinking.
+
+Polyglot Lab was created with this idea in mind.
+
+By implementing the same projects in different programming languages, we can:
+
+- **Understand different philosophies:** Discover how languages approach typing, memory management, concurrency, error handling, and abstraction.
+- **Challenge established habits:** Avoid blindly applying patterns from one ecosystem to another.
+- **Compare architectural approaches:** Explore how the same architecture can be implemented differently depending on the language and its ecosystem.
+- **Understand trade-offs:** Identify the strengths, weaknesses, and practical implications of different technical choices.
+- **Become better engineers:** Develop the ability to choose the right tools and approaches based on the problem rather than personal familiarity.
+
+The purpose is not to find the "best" programming language, but to understand why different languages exist, what they are good at, and when to use them.
+
+Ultimately, the goal is to grow beyond language-specific knowledge and develop a broader software engineering mindset.
+
 ## Learning Goals
 
 - Learn multiple programming languages through practical projects.
@@ -57,6 +77,10 @@ A simple REST API to manage tasks.
 polyglot-lab/
 │
 ├── README.md
+├── .gitignore
+│
+├── infrastructure/
+│   └── docker-compose.yml
 │
 ├── projects/
 │   └── task-manager-api/
@@ -77,15 +101,23 @@ polyglot-lab/
 
 For each project:
 
-1. Define the functional requirements.
-2. Design the API and its expected behavior.
-3. Implement the solution in one language.
-4. Write tests and validate the implementation.
-5. Rebuild the same project using another language.
-6. Compare the approaches, tools, and architectural decisions.
-7. Document the key differences and lessons learned.
+1. **Define the requirements:** Understand the problem and identify the expected features.
+2. **Design the solution:** Define the API contract, architecture, and expected behavior.
+3. **Implement:** Build the application using one programming language.
+4. **Test:** Write unit and integration tests to validate the implementation.
+5. **Rebuild:** Implement the same project using another programming language.
+6. **Compare:** Analyze the approaches, tools, design choices, and architectural decisions.
+7. **Document:** Record key differences, lessons learned, and personal observations.
 
 The objective is not just to learn syntax, but to understand how different languages approach the same engineering problems.
+
+### Important Principle
+
+All implementations should respect the same functional requirements and API contract.
+
+However, the internal architecture and code organization should follow each language's conventions and best practices.
+
+The goal is not to force every language into the same structure, but to understand how each ecosystem solves the same problem in its own way.
 
 ## Philosophy
 
