@@ -79,7 +79,7 @@ polyglot-lab/
 ├── README.md
 ├── .gitignore
 │
-├── infrastructure/
+├── projects/task-manager-api/infrastructure/
 │   └── docker-compose.yml
 │
 ├── projects/
