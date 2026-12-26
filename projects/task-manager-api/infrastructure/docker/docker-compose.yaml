@@ -1,7 +1,8 @@
+
 services:
   postgres:
     image: postgres:17
-    container_name: task-manager-db
+    container_name: polyglot-postgres
     environment:
       POSTGRES_DB: task_manager
       POSTGRES_USER: admin
@@ -10,6 +11,44 @@ services:
     - "5432:5432"
     volumes:
     - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d task_manager"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  flyway:
+    image: flyway/flyway
+    container_name: polyglot-flyway
+    command: migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/task_manager
+      FLYWAY_USER: admin
+      FLYWAY_PASSWORD: password
+      FLYWAY_BASELINE_ON_MIGRATE: "true"
+    volumes:
+    - ../database/migrations:/flyway/sql:ro
+    restart: "no"
+
+  seed:
+    image: postgres:17
+    container_name: polyglot-seed
+    depends_on:
+      flyway:
+        condition: service_completed_successfully
+    environment:
+      PGPASSWORD: password
+    volumes:
+    - ../database/seeds/dev.sql:/seed.sql:ro
+    entrypoint:
+    - sh
+    - -c
+    - psql -h postgres -U admin -d task_manager -v ON_ERROR_STOP=1 -f /seed.sql
+    restart: "no"
 
 volumes:
   postgres_data:

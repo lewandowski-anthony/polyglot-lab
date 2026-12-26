@@ -1,1 +1,9 @@
-spring.application.name=task-manager
+spring:
+  application:
+    name: task-manager
+
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/task_manager}
+    username: ${DATASOURCE_USERNAME:admin}
+    password: ${DATASOURCE_PASSWORD:password}
+    driver-class-name: ${DATASOURCE_DRIVER:org.postgresql.Driver}
